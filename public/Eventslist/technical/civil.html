@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Civil Carnival - Colorido 2024</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="background" class="clip"></div>
+  <div id="clip3" class="clip"></div>
+  <div id="clip4" class="clip"></div>
+  <div id="clipa" class="clip"></div>
+  <div id="clip1" class="clip"></div>
+  <div id="clip2" class="clip"></div>
+  <div id="clipb" class="clip"></div>
+  <div class="container">
+    <div class="main-left">
+      <h1>Civil Carnival</h1>
+      <div class="events-list">
+        <div>
+          <div class="btn-wrapper" data-event="digital-poster-presentation">
+            <div class="btn-wrapper__container">
+              <div class="btn-inner"><span class="btn-inner__text">Digital Poster Presentation</span></div>
+            </div>
+          </div>
+          <div id="digital-poster-presentation" class="event-details">
+            <h2>Digital Poster Presentation</h2>
+            <p class="event-description">
+              Digital Poster presentation is an art of communication required for every engineer in delivering technical knowledge. Participants are encouraged to deliver a digital poster in the following themes:<br>
+              Participation is limited to Civil Engineering students only.
+            </p>
+            <p class="event-info"><strong>Venue:</strong> Will be informed at Civil Carnival Reception on 28/12/2024</p>
+            <p class="event-info"><strong>Date:</strong> 28th December 2024</p>
+            <p class="event-info"><strong>Note:</strong> Upload full-length papers on or before 25th December 2024.</p>
+          </div>
+        </div>
+        <div>
+          <div class="btn-wrapper" data-event="technical-quiz">
+            <div class="btn-wrapper__container">
+              <div class="btn-inner"><span class="btn-inner__text">Technical Quiz</span></div>
+            </div>
+          </div>
+          <div id="technical-quiz" class="event-details">
+            <h2>Technical Quiz</h2>
+            <p class="event-description">
+              A stimulating event to explore civil engineering concepts and excellence of its legacy. Enjoy the mediation of quiz, nerves, goosebumps, and tranquility. Participants can win exciting prizes and participation certificates.
+            </p>
+            <p class="event-info"><strong>Venue:</strong> Will be informed at Civil Carnival Reception on 28/12/2024</p>
+            <p class="event-info"><strong>Date:</strong> 28th December 2024</p>
+          </div>
+        </div>
+        <div>
+          <div class="btn-wrapper" data-event="treasure-hunt">
+            <div class="btn-wrapper__container">
+              <div class="btn-inner"><span class="btn-inner__text">Treasure Hunt</span></div>
+            </div>
+          </div>
+          <div id="treasure-hunt" class="event-details">
+            <h2>Treasure Hunt</h2>
+            <p class="event-description">
+              An exciting and adventurous game where participants work in small teams to find the treasure using given clues. The team who decodes the clue and finds the treasure first wins. Develops leadership, communication, and problem-solving skills.
+            </p>
+            <p class="event-info"><strong>Venue:</strong> Will be informed at Civil Carnival Reception on 28/12/2024</p>
+            <p class="event-info"><strong>Date:</strong> 28th December 2024</p>
+          </div>
+        </div>
+        <div>
+          <div class="btn-wrapper" data-event="bridge-model-making">
+            <div class="btn-wrapper__container">
+              <div class="btn-inner"><span class="btn-inner__text">Bridge Model Making</span></div>
+            </div>
+          </div>
+          <div id="bridge-model-making" class="event-details">
+            <h2>Bridge Model Making</h2>
+            <p class="event-description">
+              Showcase your skills in designing aesthetically and economically in bridge design. The model will be fabricated using supplied materials only and tested for strength-to-weight ratio.
+            </p>
+            <p class="event-info"><strong>Venue:</strong> Will be informed at Civil Carnival Reception on 28/12/2024</p>
+            <p class="event-info"><strong>Date:</strong> 28th December 2024</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="main-right">
+      <div class="regnote">
+        Students must register here:
+        <a class="register-btn" href="https://docs.google.com/forms/your-google-form" target="_blank">Registration Link</a>
+      </div>
+      <div class="general-instructions">
+        <h2>General Instructions</h2>
+        <ul>
+          <li>All the Participants should carry their college ID Card.</li>
+          <li>Registration must be done before the commencement of the event.</li>
+          <li>Any suspicious doing can lead to direct disqualification.</li>
+          <li>Judges decision will be final.</li>
+          <li>Any violation of rules leads to negative marking.</li>
+          <li>Every event is strictly time-bound.</li>
+          <li>Participants must arrive 30 minutes before their event.</li>
+        </ul>
+        <b>Venue:</b>
+        <p>Will be informed at Civil Carnival Reception on 28/12/2024</p>
+        <a class="venue-btn" href="https://maps.google.com/?q=RVR&JC College of Engineering" target="_blank">Venue Location</a>
+        <b>Date:</b>
+        <p>28th December 2024</p>
+        <a class="timing-btn" href="eventtimings.pdf" target="_blank">Timings</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const buttons = document.querySelectorAll('.btn-wrapper');
+      const details = document.querySelectorAll('.event-details');
+      buttons.forEach(button => {
+        button.addEventListener('click', () => {
+          const id = button.getAttribute('data-event');
+          details.forEach(detail => {
+            if (detail.id === id) {
+              detail.classList.toggle('active');
+            } else {
+              detail.classList.remove('active');
+            }
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

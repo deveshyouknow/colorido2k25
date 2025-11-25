@@ -1,0 +1,105 @@
+/* Shared section styles used by Events, Gallery, Accommodation, Transport, etc. */
+
+:root {
+  --section-max-width: 1200px;
+}
+
+.accommodation-background {
+  background-color: #000000;
+  min-height: 60vh;
+  padding-bottom: 40px;
+  padding-top: 20px;
+}
+
+/* 🌈 Neon Gradient Card Wrapper */
+.accommodation-card {
+  margin: 40px auto;
+  margin-left: 40px;
+  padding: 30px;
+  max-width: 900px;
+
+  /* Neon border (Dark Blue → Pink → Purple) */
+  border: 3px solid transparent;
+  border-radius: 20px;
+  background:
+    linear-gradient(#000000, #000000) padding-box,
+    linear-gradient(135deg, #002c9b, #ff4fbc, #8a57ff) border-box;
+
+  /* Soft neon glow */
+  box-shadow:
+    0 0 12px rgba(0, 60, 255, 0.45),
+    0 0 18px rgba(255, 79, 188, 0.40),
+    0 0 22px rgba(138, 87, 255, 0.40);
+
+  backdrop-filter: blur(10px);
+}
+
+.accommodation-container {
+  color: white;
+  font-size: 18px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ---------------- Text Styles ---------------- */
+
+.section-title {
+  margin-top: 40px;
+  margin-left: 20px;
+  color: #ffffff;
+  font-size: 72px;
+  font-family: 'Cascadia Code', serif;
+  text-align: left;
+}
+
+.note {
+  color: #ffffff;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.lists {
+  font-family: 'Franklin Gothic', 'Arial Narrow', Arial, sans-serif;
+  list-style-type: disc;
+  margin-top: 12px;
+  margin-left: 20px;
+  color: #ffffff;
+  font-size: 18px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.titles {
+  font-family: 'Candara';
+  font-size: 28px;
+  margin-top: 18px;
+  margin-bottom: 6px;
+  color: #ffffff;
+  text-align: left;
+}
+
+.details {
+  line-height: 1.6;
+  margin-top: 10px;
+  text-align: left;
+}
+
+/* ---------------- Responsive ---------------- */
+
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 40px;
+    margin-top: 30px;
+    margin-left: 0;
+  }
+
+  .accommodation-card {
+    padding: 18px;
+    margin: 20px;
+  }
+
+  .lists { font-size: 14px; }
+  .titles { font-size: 20px; }
+}

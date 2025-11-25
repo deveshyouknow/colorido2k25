@@ -1,0 +1,37 @@
+
+
+* {
+	margin: 0;
+	padding: 0;
+	font: inherit;
+    box-sizing: border-box;
+}
+
+body{
+    height:100%;
+    background:#000000;
+    
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+    line-height: 1;
+    cursor:pointer;;
+}  
+.container{
+    max-width:100%;
+    margin:0 0px;
+    padding:3% 3%;
+}  
+.btn{
+    background: #ffe096;
+    color:#212121;
+    padding:14px 25px;
+    font-size:16;
+    border-radius: 30px;
+    cursor: pointer;
+    border:none;
+}
+
+

@@ -1,0 +1,20 @@
+@font-face {
+  font-family: "MyFont";
+  src: url("./assets/Rekalgera-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "SportingFont";
+  src: url("./assets/SportingOutline-x3e85.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "SportingOutlineFont";
+  src: url("/Sporting Outline.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+}

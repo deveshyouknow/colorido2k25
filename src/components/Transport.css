@@ -1,0 +1,84 @@
+/* Background */
+.transport-background {
+  width: 100%;
+  padding: 80px 20px;
+  background: radial-gradient(circle at top, #00000033, #0a0a0f);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Title */
+.transport-title {
+  font-size: 4rem;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 1px;
+  font-family: "Gill Sans MT", serif;
+
+  background: linear-gradient(
+    90deg,
+    #d6c8ff,
+    #9b82ff,
+    #5a3be7
+  );
+  -webkit-background-clip: text;
+  color: transparent;
+
+  filter: drop-shadow(0 0 6px rgba(150, 120, 255, 0.25));
+}
+
+
+/* Container with elegant glassmorphism */
+.transport-container {
+  width: 100%;
+  max-width: 850px;
+  padding: 20px;
+}
+
+.transport-inner {
+  padding: 35px 40px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  transition: 0.3s ease;
+}
+
+.transport-inner:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+/* Description */
+.transport-description {
+  color: #e6e6ff;
+  font-size: 1.2rem;
+  margin-bottom: 22px;
+  line-height: 1.6;
+}
+
+/* List */
+.transport-list {
+  list-style: none;
+  padding: 0;
+}
+
+.transport-list li {
+  color: #d7d1ff;
+  background: rgba(255, 255, 255, 0.05);
+  margin: 10px 0;
+  padding: 14px 18px;
+  border-radius: 14px;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  border-left: 3px solid #7c5bff;
+  transition: 0.25s ease;
+}
+
+.transport-list li:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateX(8px);
+  border-left-color: #b09aff;
+}

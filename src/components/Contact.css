@@ -1,0 +1,147 @@
+.contact-background {
+  background: #080808;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.contact-title {
+  font-size: 70px;
+  font-family: "Poppins", sans-serif;
+  text-align: center;
+  margin-bottom: 20px;
+
+  /* Metallic Blue Gradient */
+  background: linear-gradient(
+    90deg,
+    #6fb7ff,  /* light metallic blue */
+    #2d6dff,  /* royal blue */
+    #9ecbff,  /* reflective highlight */
+    #1b3cff   /* deep metallic edge */
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  /* Subtle metallic shine */
+  filter: drop-shadow(0 0 4px rgba(120, 160, 255, 0.35));
+  letter-spacing: 1px;
+}
+
+
+.contact-wrapper {
+  background: rgba(12, 12, 12, 0.55); /* clean glass tint */
+  border: 1.5px solid rgba(180, 160, 255, 0.25); /* soft luxury tone */
+  border-radius: 20px;
+  padding: 32px;
+  max-width: 1200px;
+  margin: auto;
+
+  /* Elegant depth */
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.4),
+    inset 0 0 20px rgba(120, 80, 255, 0.08);
+
+  /* Gentle glossy effect */
+  backdrop-filter: blur(10px) saturate(140%);
+
+  /* Smooth inner gradient for premium look */
+  background-image: linear-gradient(
+    145deg,
+    rgba(60, 40, 120, 0.25),
+    rgba(0, 0, 0, 0.6)
+  );
+
+  transition: 0.3s ease;
+}
+
+/* Hover — elegant lift (not flashy) */
+.contact-wrapper:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.55),
+    inset 0 0 25px rgba(150, 110, 255, 0.12);
+  border-color: rgba(180, 160, 255, 0.35);
+}
+
+
+.contact-subtitle {
+  color: #cccccc;
+  font-size: 20px;
+  margin-bottom: 30px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 25px;
+}
+
+/* Card styling */
+.contact-card {
+  background: rgba(12, 12, 12, 0.6);
+  border-radius: 16px;
+  padding: 22px;
+  color: white;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 28px rgba(150, 80, 255, 0.5);
+}
+
+.card-title {
+  font-size: 25px;
+  font-weight: bold;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Poppins", sans-serif;
+}
+
+.icon {
+  font-size: 18px;
+}
+
+/* Borders matching screenshot */
+.border-purple {
+  border-color: #7b3fff;
+}
+
+.border-pink {
+  border-color: #d63c78;
+}
+
+.border-blue {
+  border-color: #0bbcca;
+}
+
+.border-gray {
+  border-color: #777777;
+}
+
+p {
+  margin: 6px 0;
+  font-size: 16px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .contact-title {
+    font-size: 45px;
+    margin-left: 10px;
+  }
+
+  .contact-card {
+    padding: 18px;
+  }
+
+  .card-title {
+    font-size: 20px;
+  }
+}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Music and Band - Colorido 2024</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="background" class="clip"></div>
+  <div id="clip3" class="clip"></div>
+  <div id="clip4" class="clip"></div>
+  <div id="clipa" class="clip"></div>
+  <div id="clip1" class="clip"></div>
+  <div id="clip2" class="clip"></div>
+  <div id="clipb" class="clip"></div>
+  <div class="container">
+    <div class="main-left">
+      <h1>Music and Band</h1>
+      <div class="events-list">
+        <div>
+          <div class="btn-wrapper" data-event="classical-singing-solo">
+            <div class="btn-wrapper__container">
+              <div class="btn-inner"><span class="btn-inner__text">Classical Singing (Solo)</span></div>
+            </div>
+          </div>
+          <div id="classical-singing-solo" class="event-details">
+            <h2>Classical Singing (Solo)</h2>
+            <p class="event-description">
+              Showcase your skill in classical solo singing and mesmerize the judges with your vocal prowess.
+            </p>
+            <p class="event-info"><strong>First Prize:</strong> Rs. 1,500/-</p>
+            <p class="event-info"><strong>Second Prize:</strong> Rs. 1,000/-</p>
+            <p class="event-info"><strong>Third Prize:</strong> Rs. 500/-</p>
+            <p class="event-info"><strong>Venue:</strong> SJB Seminar Hall</p>
+            <p class="event-info"><strong>Date:</strong> 27th December 2024</p>
+          </div>
+        </div>
+        <div>
+          <div class="btn-wrapper" data-event="band-performance">
+            <div class="btn-wrapper__container">
+              <div class="btn-inner"><span class="btn-inner__text">Band Performance</span></div>
+            </div>
+          </div>
+          <div id="band-performance" class="event-details">
+            <h2>Band Performance</h2>
+            <p class="event-description">
+              Bring your band together and perform to showcase your musical synergy and band skills.
+            </p>
+            <p class="event-info"><strong>First Prize:</strong> Rs. 3,000/-</p>
+            <p class="event-info"><strong>Second Prize:</strong> Rs. 2,000/-</p>
+            <p class="event-info"><strong>Third Prize:</strong> Rs. 1,000/-</p>
+            <p class="event-info"><strong>Venue:</strong> SJB Seminar Hall</p>
+            <p class="event-info"><strong>Date:</strong> 27th December 2024</p>
+          </div>
+        </div>
+        <div>
+          <div class="btn-wrapper" data-event="fusion-music">
+            <div class="btn-wrapper__container">
+              <div class="btn-inner"><span class="btn-inner__text">Fusion Music</span></div>
+            </div>
+          </div>
+          <div id="fusion-music" class="event-details">
+            <h2>Fusion Music</h2>
+            <p class="event-description">
+              Present your unique fusion music performance combining diverse musical styles creatively.
+            </p>
+            <p class="event-info"><strong>First Prize:</strong> Rs. 5,000/-</p>
+            <p class="event-info"><strong>Second Prize:</strong> Rs. 3,000/-</p>
+            <p class="event-info"><strong>Third Prize:</strong> Rs. 2,000/-</p>
+            <p class="event-info"><strong>Venue:</strong> SJB Seminar Hall</p>
+            <p class="event-info"><strong>Date:</strong> 27th December 2024</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="main-right">
+      <div class="regnote">
+        Students must register here:
+        <a class="register-btn" href="https://docs.google.com/forms/your-google-form" target="_blank">Registration Link</a>
+      </div>
+      <div class="general-instructions">
+        <h2>General Instructions</h2>
+        <ul>
+          <li>All the Participants should carry their college ID Card.</li>
+          <li>Registration must be done before the commencement of the event.</li>
+          <li>Any suspicious doing can lead to direct disqualification.</li>
+          <li>Judges decision will be final.</li>
+          <li>Any violation of rules leads to negative marking.</li>
+          <li>Every event is strictly time-bound.</li>
+          <li>Participants must arrive 30 minutes before their event.</li>
+        </ul>
+        <b>Venue:</b>
+        <p>SJB Seminar Hall</p>
+        <a class="venue-btn" href="https://maps.google.com/?q=SJB+Seminar+Hall" target="_blank">Venue Location</a>
+        <b>Date:</b>
+        <p>27th December 2024</p>
+        <a class="timing-btn" href="eventtimings.pdf" target="_blank">Timings</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const buttons = document.querySelectorAll('.btn-wrapper');
+      const details = document.querySelectorAll('.event-details');
+      buttons.forEach(button => {
+        button.addEventListener('click', () => {
+          const id = button.getAttribute('data-event');
+          details.forEach(detail => {
+            if (detail.id === id) {
+              detail.classList.toggle('active');
+            } else {
+              detail.classList.remove('active');
+            }
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>
