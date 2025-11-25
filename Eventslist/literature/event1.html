@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Colorido 2024 – Fest Events</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    /* Paste your glowing, animated CSS from previous example here unchanged */
+    html, body {
+      min-height: 100%;
+      margin: 0; padding: 0;
+      font-family: 'Poppins', sans-serif;
+      color: white;
+      background: transparent;
+      overflow-x: hidden;
+    }
+    body {justify-content:center;align-items:center;min-height:100vh;display:flex;flex-direction:column;padding:2rem 1rem;position:relative;z-index:1;}
+    .clip {position:fixed;width:100vw;height:100vh;z-index:0;background:url("culturals.jpg") no-repeat center;background-size:cover;pointer-events:none;filter:grayscale(1);}
+    /* ...remaining CSS same as previous... */
+    .container {width:1000px;background:rgba(25,25,35,0.95);border-radius:1rem;padding:2rem 3rem;box-shadow:0 0 25px #0ff;margin-top:5rem;position:relative;z-index:10;display:flex;flex-direction:row;gap:3rem;align-items:flex-start;justify-content:space-between;}
+    h1 {font-size:2.6rem;color:#fbc02d;text-align:center;text-shadow:0 0 12px #fbc02d;margin-bottom:2rem;width:100%;font-family:'Orbitron',sans-serif;}
+    select{background:#10131C;color:#fbc02d;border-radius:.4em;font-size:1.1em;padding:.5em 1.2em;margin-bottom:1.2em;border:2px solid #15B5E2;}
+    .main-left{flex-basis:60%;display:flex;flex-direction:column;align-items:center;}
+    .events-list{max-width:320px;width:100%;display:flex;flex-direction:column;gap:1.8rem;margin-bottom:2rem;align-items:center;}
+    .btn-wrapper{width:290px;height:110px;position:relative;margin:0 auto;cursor:pointer;}
+    .btn-wrapper__container{border-bottom:2px solid #15B5E2;position:absolute;width:100%;height:80px;}
+    .btn-inner{width:104.2%;height:100%;position:absolute;top:20px;left:-2.1%;border:2px solid #00f7ff;box-sizing:border-box;display:flex;justify-content:center;align-items:center;font-family:'Orbitron',monospace;letter-spacing:1px;text-transform:uppercase;font-size:18px;background:#10131C;transform:scale(.96,.96);transition:all .3s;z-index:4;color:#15B5E2;}
+    .btn-inner__text{font-family:'Orbitron','Roboto Mono',monospace;font-weight:700;font-size:1rem;text-transform:uppercase;color:#15B5E2;display:flex;justify-content:center;align-items:center;width:100%;height:100%;letter-spacing:2px;pointer-events:none;}
+    .event-details{width:90%;margin:.2rem auto .8rem auto;background:rgba(30,30,30,0.95);border-left:4px solid #15B5E2;border-radius:0 1rem 1rem 0;color:#e0e0e0;padding:0 1.5rem;box-shadow:0 0 10px #15B5E2;overflow-y:auto;max-height:0;opacity:0;pointer-events:none;transition:opacity .25s,max-height .45s,padding .25s;font-size:1.1rem;}
+    .event-details.active{max-height:330px;opacity:1;pointer-events:auto;padding:1rem 1.5rem;}
+    .event-info{margin:.25rem 0;}
+    .event-description{font-size:.9rem;color:#ccc;margin-bottom:.8rem;font-style:italic;}
+    .main-right{flex-basis:35%;display:flex;flex-direction:column;gap:1.5rem;}
+    .regnote{font-family:'Poppins',sans-serif;color:#fff;font-size:1.05rem;margin-bottom:1.6rem;text-align:center;letter-spacing:0.1px;font-weight:500;}
+    .register-btn, .venue-btn, .timing-btn {background:linear-gradient(90deg,#09fbd3 0%,#00b4d8 100%);color:#082032;font-family:'Orbitron',sans-serif;font-weight:700;font-size:1.2rem;border:0;border-radius:2em;padding:.62em 2.3em;text-decoration:none;margin-left:.85em;margin-top:.32em;box-shadow:0 2px 20px #0ff8,0 2px 9px #0cf4;transition:background .23s cubic-bezier(.42,0,.58,1),color .15s,transform .22s cubic-bezier(.42,0,.58,1),box-shadow .26s;display:inline-block;vertical-align:middle;}
+    .general-instructions{background:rgba(30,30,30,.85);border-radius:1rem;padding:2rem;box-shadow:0 0 25px #0ff;color:#e0e0e0;font-size:1rem;line-height:1.5;user-select:none;height:fit-content;}
+    .general-instructions h2{margin-top:0;margin-bottom:1em;color:#ffeb3b;font-size:1.3rem;font-weight:600;text-shadow:0 0 6px #ffeb3b;font-family:'Orbitron',sans-serif;}
+    .general-instructions ul{padding-left:1.5em;margin-bottom:1rem;}
+    .general-instructions ul li{margin-bottom:.7rem;position:relative;padding-left:1.4rem;}
+    .general-instructions ul li::before{content:"★";position:absolute;left:0;color:#ffd700;font-weight:bold;font-size:1rem;line-height:1;}
+    .general-instructions b{display:block;margin-bottom:.3rem;font-weight:600;font-size:1.05rem;font-family:'Orbitron',sans-serif;}
+  </style>
+</head>
+<body>
+  <div id="background" class="clip"></div>
+  <div id="clip3" class="clip"></div>
+  <div id="clip4" class="clip"></div>
+  <div id="clipa" class="clip"></div>
+  <div id="clip1" class="clip"></div>
+  <div id="clip2" class="clip"></div>
+  <div id="clipb" class="clip"></div>
+  <div class="container">
+    <div class="main-left">
+      <h1 id="categoryTitle">Dance</h1>
+      <select id="categorySelect">
+        <option value="Dance">Dance</option>
+        <option value="Tekraft">Tekraft</option>
+        <option value="Literary Events">Literary Events</option>
+      </select>
+      <div class="events-list" id="eventsList"></div>
+    </div>
+    <div class="main-right">
+      <div class="regnote" id="regNote">
+        Students must register here:
+        <a class="register-btn" href="https://docs.google.com/forms/your-google-form" target="_blank" id="registerLink">Registration Link</a>
+      </div>
+      <div class="general-instructions" id="generalInstructions">
+        <h2>General Instructions</h2>
+        <ul id="instructionsList">
+          <li>All the Participants should carry their college ID Card.</li>
+          <li>Registration must be done before the commencement of the event.</li>
+          <li>Any suspicious doing can lead to direct disqualification.</li>
+          <li>Judges decision will be final.</li>
+          <li>Any violation of rules leads to negative marking.</li>
+          <li>Every event is strictly time-bound.</li>
+          <li>Participants must arrive 30 minutes before their event.</li>
+        </ul>
+        <b>Venue:</b>
+        <p id="generalVenue">Open Air Theatre (OAT)</p>
+        <a class="venue-btn" href="#" id="venueLocationBtn" target="_blank">Venue Location</a>
+        <b>Date:</b>
+        <p id="generalDate">27th December 2024</p>
+        <a class="timing-btn" href="eventtimings.pdf" target="_blank">Timings</a>
+      </div>
+    </div>
+  </div>
+<script>
+  const eventData = {
+    "Dance": {
+      venue: "Open Air Theatre (OAT)",
+      venueMap: "https://maps.google.com/?q=Open+Air+Theatre+OAT",
+      date: "27th December 2024",
+      registrationLink: "https://docs.google.com/forms/link-for-dance",
+      generalInstructions: [
+        "All the Participants should carry their college ID Card.",
+        "Registration must be done before the commencement of the event.",
+        "Any suspicious doing can lead to direct disqualification.",
+        "Judges decision will be final.",
+        "Any violation of rules leads to negative marking.",
+        "Every event is strictly time-bound.",
+        "Participants must arrive 30 minutes before their event."
+      ],
+      events: [
+        {
+          key: "solo-dance",
+          name: "Solo Dance",
+          description: "Do you breathe and live in dance!!! R u the person to whom needs of dance matter. Perform and prove yourself you have a stage awaiting for you folks.",
+          prizes: ["First Prize: Rs. 1,500/-", "Second Prize: Rs. 1,000/-", "Third Prize: Rs. 500/-"],
+          registrationLink: "https://docs.google.com/forms/link-solo-dance",
+          instructions: [
+            "Wear comfortable dance shoes.",
+            "Time limit: 5 minutes."
+          ]
+        },
+        {
+          key: "group-dance",
+          name: "Group Dance",
+          description: "R u the person to whom needs of dance matter. Perform with your group and win the crown.",
+          prizes: ["First Prize: Rs. 3,000/-", "Second Prize: Rs. 2,000/-", "Third Prize: Rs. 1,000/-"]
+          // no specific reg/instructions, will show category default
+        }
+      ]
+    },
+    "Tekraft": {
+      venue: "Decenial block Seminar Halls",
+      venueMap: "https://maps.google.com/?q=Decenial+block+Seminar+Halls",
+      date: "27th December 2024",
+      registrationLink: "https://docs.google.com/forms/link-for-tekraft",
+      generalInstructions: [
+        "All participants must bring their college ID.",
+        "Registration closes before event start.",
+        "Judges have the final say."
+      ],
+      events: [
+        {
+          key: "capture-in-the-moment",
+          name: "Capture in the Moment",
+          description: "A photography challenge that tests your timing and creativity.",
+          prizes: ["First Prize: Rs. 1,500/-", "Second Prize: Rs. 1,000/-", "Third Prize: Rs. 500/-"],
+          registrationLink: "https://docs.google.com/forms/link-capture-moment",
+          instructions: [
+            "Use your own camera or phone.",
+            "Photos submitted should be original."
+          ]
+        }
+      ]
+    },
+    "Literary Events": {
+      venue: "Cyber block Seminar Halls",
+      venueMap: "https://maps.google.com/?q=Cyber+block+Seminar+Halls",
+      date: "27th December 2024",
+      registrationLink: "https://docs.google.com/forms/link-literary",
+      generalInstructions: [
+        "Carry your college ID card.",
+        "Be punctual."
+      ],
+      events: [
+        {
+          key: "jam",
+          name: "JAM",
+          description: "Eight people, one minute of fame each, only one speaker at a time.",
+          prizes: ["First Prize: Rs. 1,500/-", "Second Prize: Rs. 1,000/-", "Third Prize: Rs. 500/-"],
+          registrationLink: "https://docs.google.com/forms/link-jam",
+          instructions: ["Speak clearly and stay within the time limit."]
+        }
+      ]
+    }
+  };
+
+  function renderCategory(category) {
+    const data = eventData[category];
+    document.getElementById("categoryTitle").textContent = category;
+    document.getElementById("generalVenue").textContent = data.venue;
+    document.getElementById("generalDate").textContent = data.date;
+    document.getElementById("venueLocationBtn").href = data.venueMap;
+
+    // Use category default if no event selected
+    updateRegistrationAndInstructions(data.registrationLink, data.generalInstructions);
+
+    const eventsList = document.getElementById("eventsList");
+    eventsList.innerHTML = "";
+
+    data.events.forEach((evt) => {
+      const eventDiv = document.createElement("div");
+      eventDiv.innerHTML = `
+        <div class="btn-wrapper" data-event="${evt.key}">
+          <div class="btn-wrapper__container">
+            <div class="btn-inner"><span class="btn-inner__text">${evt.name}</span></div>
+          </div>
+        </div>
+        <div id="${evt.key}" class="event-details">
+          <h2>${evt.name}</h2>
+          <p class="event-description">${evt.description || ""}</p>
+          ${
+            evt.prizes && evt.prizes.length > 0
+              ? evt.prizes
+                  .map((prize) => `<p class="event-info"><strong>${prize}</strong></p>`)
+                  .join("")
+              : ""
+          }
+          <p class="event-info"><strong>Venue:</strong> ${data.venue}</p>
+          <p class="event-info"><strong>Date:</strong> ${data.date}</p>
+        </div>
+      `;
+      eventsList.appendChild(eventDiv);
+    });
+
+    document.querySelectorAll(".btn-wrapper").forEach((button) => {
+      button.addEventListener("click", () => {
+        const id = button.getAttribute("data-event");
+        document.querySelectorAll(".event-details").forEach((detail) => {
+          if (detail.id === id) {
+            detail.classList.toggle("active");
+          } else {
+            detail.classList.remove("active");
+          }
+        });
+
+        // Find clicked event details
+        const evt = data.events.find((e) => e.key === id);
+        if (evt) {
+          const regLink = evt.registrationLink || data.registrationLink;
+          const instructions = evt.instructions || data.generalInstructions;
+          updateRegistrationAndInstructions(regLink, instructions);
+        }
+      });
+    });
+  }
+
+  function updateRegistrationAndInstructions(regLink, instructions) {
+    const regNote = document.getElementById("regNote");
+    const regAnchor = document.getElementById("registerLink");
+    const instructionsList = document.getElementById("instructionsList");
+
+    if (regLink) {
+      regNote.style.display = "block";
+      regAnchor.href = regLink;
+    } else {
+      regNote.style.display = "none";
+    }
+    instructionsList.innerHTML = "";
+    instructions.forEach((inst) => {
+      const li = document.createElement("li");
+      li.textContent = inst;
+      instructionsList.appendChild(li);
+    });
+  }
+
+  document.getElementById("categorySelect").addEventListener("change", (e) => {
+    renderCategory(e.target.value);
+  });
+
+  // Initial page load
+  renderCategory("Dance");
+</script>
+</body>
+</html>
